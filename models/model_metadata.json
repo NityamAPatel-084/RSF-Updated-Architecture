@@ -1,0 +1,3360 @@
+{
+  "trained_at": "2026-12-29 18:02:15 UTC",
+  "python_version": "3.14.2",
+  "sklearn_version": "1.8.0",
+  "target": "total_amt_usd",
+  "unit_prices": {
+    "standard_qty": 4.99,
+    "gloss_qty": 7.49,
+    "poster_qty": 8.12
+  },
+  "winner_order_model": "gradient_boosting",
+  "data_summary": {
+    "total_orders": 4050,
+    "total_accounts": 351,
+    "total_sales_reps": 50,
+    "total_regions": 4,
+    "total_web_events": 8273,
+    "date_start": "2013-12-04",
+    "date_end": "2017-01-01",
+    "total_revenue_usd": 10428952.48,
+    "avg_order_usd": 2575.05,
+    "max_order_usd": 232207.07
+  },
+  "split": {
+    "strategy": "chronological_80_10_10",
+    "train_rows": 3240,
+    "val_rows": 405,
+    "test_rows": 405,
+    "train_range": [
+      "2013-12-04",
+      "2016-09-24"
+    ],
+    "val_range": [
+      "2016-09-25",
+      "2016-11-17"
+    ],
+    "test_range": [
+      "2016-11-17",
+      "2017-01-01"
+    ]
+  },
+  "features": [
+    "day",
+    "month",
+    "year",
+    "dayofweek",
+    "quarter",
+    "week",
+    "is_weekend",
+    "standard_qty",
+    "gloss_qty",
+    "poster_qty",
+    "total",
+    "web_event_count",
+    "name_region_encoded",
+    "primary_channel_encoded",
+    "lat",
+    "long"
+  ],
+  "region_map": {
+    "Midwest": 0,
+    "Northeast": 1,
+    "Southeast": 2,
+    "West": 3
+  },
+  "channel_map": {
+    "adwords": 0,
+    "banner": 1,
+    "direct": 2,
+    "facebook": 3,
+    "organic": 4,
+    "twitter": 5
+  },
+  "region_defaults": {
+    "Midwest": {
+      "lat": 41.3919,
+      "long": -92.4141,
+      "web_event_count": 46.0
+    },
+    "Northeast": {
+      "lat": 41.4767,
+      "long": -74.3305,
+      "web_event_count": 51.0
+    },
+    "Southeast": {
+      "lat": 33.5435,
+      "long": -84.8477,
+      "web_event_count": 47.0
+    },
+    "West": {
+      "lat": 36.1977,
+      "long": -119.5529,
+      "web_event_count": 23.0
+    }
+  },
+  "feature_means": {
+    "day": 15.5028,
+    "month": 6.3287,
+    "year": 2015.1762,
+    "dayofweek": 3.0287,
+    "quarter": 2.4318,
+    "week": 25.7253,
+    "is_weekend": 0.2883,
+    "standard_qty": 382.1704,
+    "gloss_qty": 42.2469,
+    "poster_qty": 39.0173,
+    "total": 463.4346,
+    "web_event_count": 43.3556,
+    "name_region_encoded": 1.5228,
+    "primary_channel_encoded": 1.9972,
+    "lat": 38.0435,
+    "long": -88.0074
+  },
+  "order_models": {
+    "gradient_boosting": {
+      "label": "Gradient Boosting",
+      "file": "models/gradient_boosting.pkl",
+      "params": {
+        "n_estimators": 150,
+        "max_depth": 4,
+        "learning_rate": 0.08,
+        "subsample": 0.9,
+        "random_state": 42
+      },
+      "metrics": {
+        "train": {
+          "r2": 1.0,
+          "rmse": 22.22,
+          "mae": 15.0
+        },
+        "val": {
+          "r2": 0.9967,
+          "rmse": 242.7,
+          "mae": 36.12
+        },
+        "test": {
+          "r2": 0.6704,
+          "rmse": 6648.63,
+          "mae": 367.41
+        }
+      },
+      "feature_importance": [
+        {
+          "feature": "total",
+          "importance": 0.965264,
+          "percentage": 96.53
+        },
+        {
+          "feature": "week",
+          "importance": 0.011067,
+          "percentage": 1.11
+        },
+        {
+          "feature": "name_region_encoded",
+          "importance": 0.005922,
+          "percentage": 0.59
+        },
+        {
+          "feature": "lat",
+          "importance": 0.005602,
+          "percentage": 0.56
+        },
+        {
+          "feature": "standard_qty",
+          "importance": 0.002436,
+          "percentage": 0.24
+        },
+        {
+          "feature": "gloss_qty",
+          "importance": 0.001756,
+          "percentage": 0.18
+        },
+        {
+          "feature": "poster_qty",
+          "importance": 0.001742,
+          "percentage": 0.17
+        },
+        {
+          "feature": "day",
+          "importance": 0.001517,
+          "percentage": 0.15
+        },
+        {
+          "feature": "long",
+          "importance": 0.001449,
+          "percentage": 0.14
+        },
+        {
+          "feature": "month",
+          "importance": 0.000866,
+          "percentage": 0.09
+        },
+        {
+          "feature": "year",
+          "importance": 0.000844,
+          "percentage": 0.08
+        },
+        {
+          "feature": "web_event_count",
+          "importance": 0.000613,
+          "percentage": 0.06
+        },
+        {
+          "feature": "quarter",
+          "importance": 0.000555,
+          "percentage": 0.06
+        },
+        {
+          "feature": "dayofweek",
+          "importance": 0.000342,
+          "percentage": 0.03
+        },
+        {
+          "feature": "is_weekend",
+          "importance": 2.6e-05,
+          "percentage": 0.0
+        },
+        {
+          "feature": "primary_channel_encoded",
+          "importance": 0.0,
+          "percentage": 0.0
+        }
+      ]
+    },
+    "random_forest": {
+      "label": "Random Forest",
+      "file": "models/random_forest.pkl",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "random_state": 42
+      },
+      "metrics": {
+        "train": {
+          "r2": 0.9958,
+          "rmse": 293.58,
+          "mae": 32.17
+        },
+        "val": {
+          "r2": 0.9987,
+          "rmse": 151.89,
+          "mae": 39.01
+        },
+        "test": {
+          "r2": 0.6306,
+          "rmse": 7038.88,
+          "mae": 403.38
+        }
+      },
+      "feature_importance": [
+        {
+          "feature": "total",
+          "importance": 0.958045,
+          "percentage": 95.8
+        },
+        {
+          "feature": "gloss_qty",
+          "importance": 0.007985,
+          "percentage": 0.8
+        },
+        {
+          "feature": "lat",
+          "importance": 0.005516,
+          "percentage": 0.55
+        },
+        {
+          "feature": "month",
+          "importance": 0.00415,
+          "percentage": 0.42
+        },
+        {
+          "feature": "week",
+          "importance": 0.003684,
+          "percentage": 0.37
+        },
+        {
+          "feature": "quarter",
+          "importance": 0.002548,
+          "percentage": 0.25
+        },
+        {
+          "feature": "standard_qty",
+          "importance": 0.002442,
+          "percentage": 0.24
+        },
+        {
+          "feature": "name_region_encoded",
+          "importance": 0.00236,
+          "percentage": 0.24
+        },
+        {
+          "feature": "dayofweek",
+          "importance": 0.002286,
+          "percentage": 0.23
+        },
+        {
+          "feature": "web_event_count",
+          "importance": 0.002257,
+          "percentage": 0.23
+        },
+        {
+          "feature": "long",
+          "importance": 0.002237,
+          "percentage": 0.22
+        },
+        {
+          "feature": "poster_qty",
+          "importance": 0.002143,
+          "percentage": 0.21
+        },
+        {
+          "feature": "year",
+          "importance": 0.001999,
+          "percentage": 0.2
+        },
+        {
+          "feature": "day",
+          "importance": 0.001703,
+          "percentage": 0.17
+        },
+        {
+          "feature": "is_weekend",
+          "importance": 0.000646,
+          "percentage": 0.06
+        },
+        {
+          "feature": "primary_channel_encoded",
+          "importance": 0.0,
+          "percentage": 0.0
+        }
+      ]
+    }
+  },
+  "test_predictions": [
+    {
+      "date": "2016-11-17",
+      "region": "West",
+      "actual": 2638.12,
+      "gb_pred": 2627.71,
+      "rf_pred": 2619.18
+    },
+    {
+      "date": "2016-11-18",
+      "region": "West",
+      "actual": 1802.92,
+      "gb_pred": 1794.89,
+      "rf_pred": 1806.68
+    },
+    {
+      "date": "2016-11-18",
+      "region": "Southeast",
+      "actual": 2551.93,
+      "gb_pred": 2555.12,
+      "rf_pred": 2565.03
+    },
+    {
+      "date": "2016-11-18",
+      "region": "Southeast",
+      "actual": 700.72,
+      "gb_pred": 694.72,
+      "rf_pred": 693.3
+    },
+    {
+      "date": "2016-11-18",
+      "region": "Northeast",
+      "actual": 1521.95,
+      "gb_pred": 1516.64,
+      "rf_pred": 1552.89
+    },
+    {
+      "date": "2016-11-18",
+      "region": "Midwest",
+      "actual": 2478.9,
+      "gb_pred": 2510.14,
+      "rf_pred": 2433.04
+    },
+    {
+      "date": "2016-11-18",
+      "region": "West",
+      "actual": 890.46,
+      "gb_pred": 863.34,
+      "rf_pred": 888.7
+    },
+    {
+      "date": "2016-11-18",
+      "region": "Southeast",
+      "actual": 2643.56,
+      "gb_pred": 2658.22,
+      "rf_pred": 2645.54
+    },
+    {
+      "date": "2016-11-18",
+      "region": "West",
+      "actual": 770.06,
+      "gb_pred": 809.38,
+      "rf_pred": 790.28
+    },
+    {
+      "date": "2016-11-19",
+      "region": "Northeast",
+      "actual": 3138.05,
+      "gb_pred": 3168.23,
+      "rf_pred": 3075.36
+    },
+    {
+      "date": "2016-11-19",
+      "region": "Southeast",
+      "actual": 1777.29,
+      "gb_pred": 1772.57,
+      "rf_pred": 1774.36
+    },
+    {
+      "date": "2016-11-19",
+      "region": "Northeast",
+      "actual": 2828.42,
+      "gb_pred": 2846.94,
+      "rf_pred": 2843.81
+    },
+    {
+      "date": "2016-11-19",
+      "region": "West",
+      "actual": 2659.17,
+      "gb_pred": 2667.91,
+      "rf_pred": 2670.8
+    },
+    {
+      "date": "2016-11-19",
+      "region": "West",
+      "actual": 2618.11,
+      "gb_pred": 2614.64,
+      "rf_pred": 2610.29
+    },
+    {
+      "date": "2016-11-19",
+      "region": "Southeast",
+      "actual": 3101.51,
+      "gb_pred": 3152.44,
+      "rf_pred": 3156.91
+    },
+    {
+      "date": "2016-11-19",
+      "region": "West",
+      "actual": 3325.7,
+      "gb_pred": 3259.95,
+      "rf_pred": 3279.34
+    },
+    {
+      "date": "2016-11-19",
+      "region": "Northeast",
+      "actual": 2664.27,
+      "gb_pred": 2653.61,
+      "rf_pred": 2660.46
+    },
+    {
+      "date": "2016-11-19",
+      "region": "West",
+      "actual": 1900.49,
+      "gb_pred": 1903.02,
+      "rf_pred": 1889.66
+    },
+    {
+      "date": "2016-11-19",
+      "region": "Northeast",
+      "actual": 3096.41,
+      "gb_pred": 3168.71,
+      "rf_pred": 3139.33
+    },
+    {
+      "date": "2016-11-20",
+      "region": "Southeast",
+      "actual": 2538.73,
+      "gb_pred": 2530.46,
+      "rf_pred": 2541.2
+    },
+    {
+      "date": "2016-11-20",
+      "region": "Northeast",
+      "actual": 1780.62,
+      "gb_pred": 1746.83,
+      "rf_pred": 1769.11
+    },
+    {
+      "date": "2016-11-20",
+      "region": "Midwest",
+      "actual": 858.08,
+      "gb_pred": 829.88,
+      "rf_pred": 827.54
+    },
+    {
+      "date": "2016-11-20",
+      "region": "West",
+      "actual": 601.75,
+      "gb_pred": 586.37,
+      "rf_pred": 549.86
+    },
+    {
+      "date": "2016-11-20",
+      "region": "West",
+      "actual": 1652.43,
+      "gb_pred": 1639.27,
+      "rf_pred": 1659.43
+    },
+    {
+      "date": "2016-11-20",
+      "region": "Southeast",
+      "actual": 1659.38,
+      "gb_pred": 1647.13,
+      "rf_pred": 1646.78
+    },
+    {
+      "date": "2016-11-20",
+      "region": "West",
+      "actual": 1482.09,
+      "gb_pred": 1507.0,
+      "rf_pred": 1508.38
+    },
+    {
+      "date": "2016-11-20",
+      "region": "West",
+      "actual": 680.59,
+      "gb_pred": 679.51,
+      "rf_pred": 678.5
+    },
+    {
+      "date": "2016-11-20",
+      "region": "Northeast",
+      "actual": 13522.55,
+      "gb_pred": 12797.33,
+      "rf_pred": 11694.84
+    },
+    {
+      "date": "2016-11-20",
+      "region": "Northeast",
+      "actual": 1172.76,
+      "gb_pred": 1153.85,
+      "rf_pred": 1142.47
+    },
+    {
+      "date": "2016-11-21",
+      "region": "Midwest",
+      "actual": 2094.24,
+      "gb_pred": 2084.3,
+      "rf_pred": 2068.17
+    },
+    {
+      "date": "2016-11-21",
+      "region": "West",
+      "actual": 1810.4,
+      "gb_pred": 1793.03,
+      "rf_pred": 1807.78
+    },
+    {
+      "date": "2016-11-21",
+      "region": "Midwest",
+      "actual": 4257.16,
+      "gb_pred": 4284.94,
+      "rf_pred": 4483.12
+    },
+    {
+      "date": "2016-11-21",
+      "region": "Northeast",
+      "actual": 2554.88,
+      "gb_pred": 2563.54,
+      "rf_pred": 2568.79
+    },
+    {
+      "date": "2016-11-21",
+      "region": "Southeast",
+      "actual": 2830.27,
+      "gb_pred": 2845.19,
+      "rf_pred": 2846.19
+    },
+    {
+      "date": "2016-11-21",
+      "region": "West",
+      "actual": 2380.23,
+      "gb_pred": 2396.14,
+      "rf_pred": 2406.31
+    },
+    {
+      "date": "2016-11-21",
+      "region": "Southeast",
+      "actual": 2564.54,
+      "gb_pred": 2553.91,
+      "rf_pred": 2534.39
+    },
+    {
+      "date": "2016-11-21",
+      "region": "Southeast",
+      "actual": 2726.58,
+      "gb_pred": 2747.11,
+      "rf_pred": 2733.79
+    },
+    {
+      "date": "2016-11-21",
+      "region": "Southeast",
+      "actual": 2400.19,
+      "gb_pred": 2400.48,
+      "rf_pred": 2415.56
+    },
+    {
+      "date": "2016-11-21",
+      "region": "Southeast",
+      "actual": 339.32,
+      "gb_pred": 365.52,
+      "rf_pred": 464.11
+    },
+    {
+      "date": "2016-11-22",
+      "region": "West",
+      "actual": 2264.91,
+      "gb_pred": 2286.37,
+      "rf_pred": 2245.42
+    },
+    {
+      "date": "2016-11-22",
+      "region": "Northeast",
+      "actual": 1696.38,
+      "gb_pred": 1681.61,
+      "rf_pred": 1678.58
+    },
+    {
+      "date": "2016-11-22",
+      "region": "West",
+      "actual": 2894.65,
+      "gb_pred": 2869.47,
+      "rf_pred": 2890.31
+    },
+    {
+      "date": "2016-11-22",
+      "region": "Northeast",
+      "actual": 2546.22,
+      "gb_pred": 2535.14,
+      "rf_pred": 2549.38
+    },
+    {
+      "date": "2016-11-22",
+      "region": "Southeast",
+      "actual": 2529.36,
+      "gb_pred": 2524.94,
+      "rf_pred": 2536.69
+    },
+    {
+      "date": "2016-11-22",
+      "region": "West",
+      "actual": 2634.27,
+      "gb_pred": 2626.63,
+      "rf_pred": 2629.39
+    },
+    {
+      "date": "2016-11-22",
+      "region": "West",
+      "actual": 1810.47,
+      "gb_pred": 1808.25,
+      "rf_pred": 1801.61
+    },
+    {
+      "date": "2016-11-22",
+      "region": "Northeast",
+      "actual": 805.34,
+      "gb_pred": 813.51,
+      "rf_pred": 808.59
+    },
+    {
+      "date": "2016-11-22",
+      "region": "West",
+      "actual": 2549.92,
+      "gb_pred": 2541.27,
+      "rf_pred": 2542.96
+    },
+    {
+      "date": "2016-11-23",
+      "region": "Southeast",
+      "actual": 852.51,
+      "gb_pred": 868.06,
+      "rf_pred": 840.77
+    },
+    {
+      "date": "2016-11-23",
+      "region": "Northeast",
+      "actual": 2016.31,
+      "gb_pred": 2035.69,
+      "rf_pred": 2031.0
+    },
+    {
+      "date": "2016-11-23",
+      "region": "West",
+      "actual": 1565.77,
+      "gb_pred": 1564.51,
+      "rf_pred": 1572.04
+    },
+    {
+      "date": "2016-11-23",
+      "region": "West",
+      "actual": 2016.53,
+      "gb_pred": 1999.64,
+      "rf_pred": 2010.95
+    },
+    {
+      "date": "2016-11-23",
+      "region": "West",
+      "actual": 1875.41,
+      "gb_pred": 1880.06,
+      "rf_pred": 1882.43
+    },
+    {
+      "date": "2016-11-23",
+      "region": "Southeast",
+      "actual": 4925.47,
+      "gb_pred": 5054.53,
+      "rf_pred": 5205.72
+    },
+    {
+      "date": "2016-11-23",
+      "region": "Midwest",
+      "actual": 1242.59,
+      "gb_pred": 1252.37,
+      "rf_pred": 1237.65
+    },
+    {
+      "date": "2016-11-24",
+      "region": "Midwest",
+      "actual": 2639.39,
+      "gb_pred": 2641.77,
+      "rf_pred": 2632.85
+    },
+    {
+      "date": "2016-11-24",
+      "region": "Southeast",
+      "actual": 2503.8,
+      "gb_pred": 2506.26,
+      "rf_pred": 2504.79
+    },
+    {
+      "date": "2016-11-24",
+      "region": "West",
+      "actual": 2571.26,
+      "gb_pred": 2562.27,
+      "rf_pred": 2558.91
+    },
+    {
+      "date": "2016-11-24",
+      "region": "Northeast",
+      "actual": 2779.05,
+      "gb_pred": 2786.34,
+      "rf_pred": 2790.74
+    },
+    {
+      "date": "2016-11-24",
+      "region": "Southeast",
+      "actual": 755.12,
+      "gb_pred": 742.66,
+      "rf_pred": 747.15
+    },
+    {
+      "date": "2016-11-24",
+      "region": "Northeast",
+      "actual": 1870.42,
+      "gb_pred": 1871.42,
+      "rf_pred": 1869.95
+    },
+    {
+      "date": "2016-11-25",
+      "region": "Southeast",
+      "actual": 2572.44,
+      "gb_pred": 2565.28,
+      "rf_pred": 2563.11
+    },
+    {
+      "date": "2016-11-25",
+      "region": "Southeast",
+      "actual": 1129.11,
+      "gb_pred": 1126.43,
+      "rf_pred": 1115.34
+    },
+    {
+      "date": "2016-11-25",
+      "region": "Northeast",
+      "actual": 1886.11,
+      "gb_pred": 1862.67,
+      "rf_pred": 1854.06
+    },
+    {
+      "date": "2016-11-25",
+      "region": "Midwest",
+      "actual": 1866.47,
+      "gb_pred": 1885.83,
+      "rf_pred": 1872.78
+    },
+    {
+      "date": "2016-11-25",
+      "region": "Northeast",
+      "actual": 3410.69,
+      "gb_pred": 3372.13,
+      "rf_pred": 3407.51
+    },
+    {
+      "date": "2016-11-25",
+      "region": "Northeast",
+      "actual": 1283.12,
+      "gb_pred": 1315.48,
+      "rf_pred": 1264.41
+    },
+    {
+      "date": "2016-11-25",
+      "region": "Midwest",
+      "actual": 2185.69,
+      "gb_pred": 2234.25,
+      "rf_pred": 2204.18
+    },
+    {
+      "date": "2016-11-25",
+      "region": "West",
+      "actual": 1579.42,
+      "gb_pred": 1567.49,
+      "rf_pred": 1576.84
+    },
+    {
+      "date": "2016-11-26",
+      "region": "Southeast",
+      "actual": 1845.99,
+      "gb_pred": 1867.91,
+      "rf_pred": 1862.74
+    },
+    {
+      "date": "2016-11-26",
+      "region": "Southeast",
+      "actual": 1868.11,
+      "gb_pred": 1873.16,
+      "rf_pred": 1848.49
+    },
+    {
+      "date": "2016-11-26",
+      "region": "Southeast",
+      "actual": 1834.8,
+      "gb_pred": 1832.48,
+      "rf_pred": 1829.74
+    },
+    {
+      "date": "2016-11-26",
+      "region": "Southeast",
+      "actual": 1782.35,
+      "gb_pred": 1792.0,
+      "rf_pred": 1778.43
+    },
+    {
+      "date": "2016-11-26",
+      "region": "Northeast",
+      "actual": 2380.49,
+      "gb_pred": 2375.43,
+      "rf_pred": 2363.81
+    },
+    {
+      "date": "2016-11-26",
+      "region": "Southeast",
+      "actual": 2644.91,
+      "gb_pred": 2628.67,
+      "rf_pred": 2630.6
+    },
+    {
+      "date": "2016-11-26",
+      "region": "Southeast",
+      "actual": 3481.14,
+      "gb_pred": 3483.75,
+      "rf_pred": 3487.96
+    },
+    {
+      "date": "2016-11-26",
+      "region": "Northeast",
+      "actual": 2918.0,
+      "gb_pred": 2956.25,
+      "rf_pred": 2929.98
+    },
+    {
+      "date": "2016-11-27",
+      "region": "Midwest",
+      "actual": 2590.59,
+      "gb_pred": 2596.44,
+      "rf_pred": 2600.66
+    },
+    {
+      "date": "2016-11-27",
+      "region": "Midwest",
+      "actual": 738.67,
+      "gb_pred": 730.08,
+      "rf_pred": 744.26
+    },
+    {
+      "date": "2016-11-27",
+      "region": "Southeast",
+      "actual": 149.8,
+      "gb_pred": 171.81,
+      "rf_pred": 147.83
+    },
+    {
+      "date": "2016-11-27",
+      "region": "West",
+      "actual": 2899.66,
+      "gb_pred": 2877.03,
+      "rf_pred": 2894.88
+    },
+    {
+      "date": "2016-11-27",
+      "region": "Midwest",
+      "actual": 2597.39,
+      "gb_pred": 2589.47,
+      "rf_pred": 2597.65
+    },
+    {
+      "date": "2016-11-27",
+      "region": "Northeast",
+      "actual": 2932.44,
+      "gb_pred": 2922.98,
+      "rf_pred": 2884.7
+    },
+    {
+      "date": "2016-11-27",
+      "region": "West",
+      "actual": 2808.93,
+      "gb_pred": 2807.09,
+      "rf_pred": 2809.02
+    },
+    {
+      "date": "2016-11-27",
+      "region": "Northeast",
+      "actual": 3174.55,
+      "gb_pred": 3149.32,
+      "rf_pred": 3168.93
+    },
+    {
+      "date": "2016-11-27",
+      "region": "West",
+      "actual": 3744.12,
+      "gb_pred": 3912.08,
+      "rf_pred": 3607.12
+    },
+    {
+      "date": "2016-11-27",
+      "region": "Southeast",
+      "actual": 1111.83,
+      "gb_pred": 1109.56,
+      "rf_pred": 1123.96
+    },
+    {
+      "date": "2016-11-27",
+      "region": "Northeast",
+      "actual": 2064.53,
+      "gb_pred": 2057.54,
+      "rf_pred": 2062.55
+    },
+    {
+      "date": "2016-11-28",
+      "region": "Southeast",
+      "actual": 2732.92,
+      "gb_pred": 2739.55,
+      "rf_pred": 2721.39
+    },
+    {
+      "date": "2016-11-28",
+      "region": "Northeast",
+      "actual": 3422.7,
+      "gb_pred": 3353.19,
+      "rf_pred": 3437.18
+    },
+    {
+      "date": "2016-11-28",
+      "region": "West",
+      "actual": 2787.22,
+      "gb_pred": 2758.17,
+      "rf_pred": 2767.0
+    },
+    {
+      "date": "2016-11-28",
+      "region": "Midwest",
+      "actual": 850.71,
+      "gb_pred": 861.57,
+      "rf_pred": 846.81
+    },
+    {
+      "date": "2016-11-28",
+      "region": "West",
+      "actual": 2648.66,
+      "gb_pred": 2633.03,
+      "rf_pred": 2633.57
+    },
+    {
+      "date": "2016-11-28",
+      "region": "Southeast",
+      "actual": 1502.17,
+      "gb_pred": 1520.38,
+      "rf_pred": 1497.45
+    },
+    {
+      "date": "2016-11-28",
+      "region": "Northeast",
+      "actual": 3493.32,
+      "gb_pred": 3479.64,
+      "rf_pred": 3491.04
+    },
+    {
+      "date": "2016-11-28",
+      "region": "Midwest",
+      "actual": 2490.01,
+      "gb_pred": 2491.59,
+      "rf_pred": 2500.83
+    },
+    {
+      "date": "2016-11-28",
+      "region": "Southeast",
+      "actual": 1564.42,
+      "gb_pred": 1544.1,
+      "rf_pred": 1567.07
+    },
+    {
+      "date": "2016-11-28",
+      "region": "Southeast",
+      "actual": 1921.66,
+      "gb_pred": 1911.72,
+      "rf_pred": 1909.3
+    },
+    {
+      "date": "2016-11-29",
+      "region": "Midwest",
+      "actual": 2299.55,
+      "gb_pred": 2318.76,
+      "rf_pred": 2274.23
+    },
+    {
+      "date": "2016-11-29",
+      "region": "West",
+      "actual": 2729.32,
+      "gb_pred": 2720.52,
+      "rf_pred": 2708.68
+    },
+    {
+      "date": "2016-11-29",
+      "region": "Midwest",
+      "actual": 3049.82,
+      "gb_pred": 3015.84,
+      "rf_pred": 3067.93
+    },
+    {
+      "date": "2016-11-29",
+      "region": "West",
+      "actual": 2690.97,
+      "gb_pred": 2686.53,
+      "rf_pred": 2695.51
+    },
+    {
+      "date": "2016-11-29",
+      "region": "Northeast",
+      "actual": 2617.31,
+      "gb_pred": 2620.78,
+      "rf_pred": 2621.03
+    },
+    {
+      "date": "2016-11-29",
+      "region": "Southeast",
+      "actual": 5538.1,
+      "gb_pred": 5304.61,
+      "rf_pred": 5147.65
+    },
+    {
+      "date": "2016-11-29",
+      "region": "Northeast",
+      "actual": 1762.9,
+      "gb_pred": 1740.02,
+      "rf_pred": 1664.59
+    },
+    {
+      "date": "2016-11-29",
+      "region": "Southeast",
+      "actual": 1949.77,
+      "gb_pred": 1977.09,
+      "rf_pred": 1957.03
+    },
+    {
+      "date": "2016-11-30",
+      "region": "West",
+      "actual": 2527.0,
+      "gb_pred": 2529.12,
+      "rf_pred": 2508.23
+    },
+    {
+      "date": "2016-11-30",
+      "region": "Midwest",
+      "actual": 2593.66,
+      "gb_pred": 2597.26,
+      "rf_pred": 2585.85
+    },
+    {
+      "date": "2016-11-30",
+      "region": "Northeast",
+      "actual": 2579.92,
+      "gb_pred": 2564.27,
+      "rf_pred": 2563.33
+    },
+    {
+      "date": "2016-11-30",
+      "region": "Southeast",
+      "actual": 2295.58,
+      "gb_pred": 2313.44,
+      "rf_pred": 2309.31
+    },
+    {
+      "date": "2016-11-30",
+      "region": "Northeast",
+      "actual": 4076.64,
+      "gb_pred": 4099.98,
+      "rf_pred": 4034.69
+    },
+    {
+      "date": "2016-11-30",
+      "region": "Southeast",
+      "actual": 4074.11,
+      "gb_pred": 3958.19,
+      "rf_pred": 3652.5
+    },
+    {
+      "date": "2016-11-30",
+      "region": "Southeast",
+      "actual": 1665.6,
+      "gb_pred": 1677.89,
+      "rf_pred": 1669.07
+    },
+    {
+      "date": "2016-12-01",
+      "region": "Northeast",
+      "actual": 1892.17,
+      "gb_pred": 1872.09,
+      "rf_pred": 1887.87
+    },
+    {
+      "date": "2016-12-01",
+      "region": "West",
+      "actual": 844.91,
+      "gb_pred": 857.26,
+      "rf_pred": 850.02
+    },
+    {
+      "date": "2016-12-01",
+      "region": "Northeast",
+      "actual": 3233.08,
+      "gb_pred": 3215.26,
+      "rf_pred": 3177.11
+    },
+    {
+      "date": "2016-12-01",
+      "region": "Southeast",
+      "actual": 2485.05,
+      "gb_pred": 2497.32,
+      "rf_pred": 2497.37
+    },
+    {
+      "date": "2016-12-01",
+      "region": "West",
+      "actual": 1935.33,
+      "gb_pred": 1935.88,
+      "rf_pred": 1936.16
+    },
+    {
+      "date": "2016-12-01",
+      "region": "Midwest",
+      "actual": 2567.41,
+      "gb_pred": 2551.73,
+      "rf_pred": 2563.16
+    },
+    {
+      "date": "2016-12-01",
+      "region": "Northeast",
+      "actual": 1818.43,
+      "gb_pred": 1828.33,
+      "rf_pred": 1828.11
+    },
+    {
+      "date": "2016-12-01",
+      "region": "Northeast",
+      "actual": 2073.09,
+      "gb_pred": 2061.57,
+      "rf_pred": 2072.3
+    },
+    {
+      "date": "2016-12-02",
+      "region": "Northeast",
+      "actual": 813.61,
+      "gb_pred": 810.69,
+      "rf_pred": 807.44
+    },
+    {
+      "date": "2016-12-02",
+      "region": "West",
+      "actual": 922.15,
+      "gb_pred": 932.55,
+      "rf_pred": 924.35
+    },
+    {
+      "date": "2016-12-02",
+      "region": "West",
+      "actual": 2844.37,
+      "gb_pred": 2840.96,
+      "rf_pred": 2851.42
+    },
+    {
+      "date": "2016-12-02",
+      "region": "Midwest",
+      "actual": 3277.4,
+      "gb_pred": 3334.1,
+      "rf_pred": 3320.05
+    },
+    {
+      "date": "2016-12-02",
+      "region": "West",
+      "actual": 2128.68,
+      "gb_pred": 2121.23,
+      "rf_pred": 2116.23
+    },
+    {
+      "date": "2016-12-02",
+      "region": "Northeast",
+      "actual": 2653.59,
+      "gb_pred": 2666.69,
+      "rf_pred": 2651.47
+    },
+    {
+      "date": "2016-12-02",
+      "region": "Southeast",
+      "actual": 2708.48,
+      "gb_pred": 2704.37,
+      "rf_pred": 2714.75
+    },
+    {
+      "date": "2016-12-02",
+      "region": "Southeast",
+      "actual": 5018.51,
+      "gb_pred": 4932.65,
+      "rf_pred": 4963.07
+    },
+    {
+      "date": "2016-12-02",
+      "region": "Northeast",
+      "actual": 2014.04,
+      "gb_pred": 1996.94,
+      "rf_pred": 2012.3
+    },
+    {
+      "date": "2016-12-02",
+      "region": "Southeast",
+      "actual": 3054.87,
+      "gb_pred": 3079.86,
+      "rf_pred": 3078.85
+    },
+    {
+      "date": "2016-12-02",
+      "region": "Southeast",
+      "actual": 1666.76,
+      "gb_pred": 1671.17,
+      "rf_pred": 1674.47
+    },
+    {
+      "date": "2016-12-03",
+      "region": "Northeast",
+      "actual": 658.62,
+      "gb_pred": 640.91,
+      "rf_pred": 603.95
+    },
+    {
+      "date": "2016-12-03",
+      "region": "West",
+      "actual": 2031.98,
+      "gb_pred": 2068.46,
+      "rf_pred": 2031.24
+    },
+    {
+      "date": "2016-12-03",
+      "region": "West",
+      "actual": 2927.13,
+      "gb_pred": 2893.89,
+      "rf_pred": 2918.95
+    },
+    {
+      "date": "2016-12-03",
+      "region": "Northeast",
+      "actual": 2793.47,
+      "gb_pred": 2784.67,
+      "rf_pred": 2780.66
+    },
+    {
+      "date": "2016-12-03",
+      "region": "West",
+      "actual": 1374.98,
+      "gb_pred": 1389.75,
+      "rf_pred": 1362.93
+    },
+    {
+      "date": "2016-12-03",
+      "region": "West",
+      "actual": 2896.95,
+      "gb_pred": 2881.94,
+      "rf_pred": 2890.7
+    },
+    {
+      "date": "2016-12-03",
+      "region": "Southeast",
+      "actual": 8648.07,
+      "gb_pred": 7938.86,
+      "rf_pred": 8015.85
+    },
+    {
+      "date": "2016-12-03",
+      "region": "Southeast",
+      "actual": 2007.61,
+      "gb_pred": 1987.81,
+      "rf_pred": 2007.46
+    },
+    {
+      "date": "2016-12-03",
+      "region": "Northeast",
+      "actual": 2504.98,
+      "gb_pred": 2512.54,
+      "rf_pred": 2526.6
+    },
+    {
+      "date": "2016-12-03",
+      "region": "West",
+      "actual": 807.83,
+      "gb_pred": 794.19,
+      "rf_pred": 804.73
+    },
+    {
+      "date": "2016-12-03",
+      "region": "Southeast",
+      "actual": 3303.96,
+      "gb_pred": 3375.99,
+      "rf_pred": 3338.0
+    },
+    {
+      "date": "2016-12-04",
+      "region": "Northeast",
+      "actual": 2525.0,
+      "gb_pred": 2520.52,
+      "rf_pred": 2511.25
+    },
+    {
+      "date": "2016-12-04",
+      "region": "Southeast",
+      "actual": 1091.58,
+      "gb_pred": 1076.02,
+      "rf_pred": 1063.17
+    },
+    {
+      "date": "2016-12-04",
+      "region": "Southeast",
+      "actual": 2566.22,
+      "gb_pred": 2556.96,
+      "rf_pred": 2559.04
+    },
+    {
+      "date": "2016-12-04",
+      "region": "Northeast",
+      "actual": 711.23,
+      "gb_pred": 703.01,
+      "rf_pred": 712.79
+    },
+    {
+      "date": "2016-12-05",
+      "region": "Northeast",
+      "actual": 2092.63,
+      "gb_pred": 2115.44,
+      "rf_pred": 2093.42
+    },
+    {
+      "date": "2016-12-05",
+      "region": "Northeast",
+      "actual": 2786.07,
+      "gb_pred": 2767.87,
+      "rf_pred": 2773.66
+    },
+    {
+      "date": "2016-12-06",
+      "region": "Northeast",
+      "actual": 1793.58,
+      "gb_pred": 1806.07,
+      "rf_pred": 1790.94
+    },
+    {
+      "date": "2016-12-06",
+      "region": "West",
+      "actual": 11485.54,
+      "gb_pred": 12337.46,
+      "rf_pred": 11837.39
+    },
+    {
+      "date": "2016-12-06",
+      "region": "Northeast",
+      "actual": 2530.02,
+      "gb_pred": 2538.03,
+      "rf_pred": 2539.8
+    },
+    {
+      "date": "2016-12-06",
+      "region": "West",
+      "actual": 4142.8,
+      "gb_pred": 4140.42,
+      "rf_pred": 4126.75
+    },
+    {
+      "date": "2016-12-06",
+      "region": "Northeast",
+      "actual": 1814.95,
+      "gb_pred": 1806.17,
+      "rf_pred": 1800.77
+    },
+    {
+      "date": "2016-12-06",
+      "region": "Midwest",
+      "actual": 1315.06,
+      "gb_pred": 1297.13,
+      "rf_pred": 1277.58
+    },
+    {
+      "date": "2016-12-06",
+      "region": "Northeast",
+      "actual": 2935.36,
+      "gb_pred": 2913.55,
+      "rf_pred": 2919.4
+    },
+    {
+      "date": "2016-12-06",
+      "region": "Northeast",
+      "actual": 2604.96,
+      "gb_pred": 2606.28,
+      "rf_pred": 2607.19
+    },
+    {
+      "date": "2016-12-06",
+      "region": "Northeast",
+      "actual": 954.72,
+      "gb_pred": 965.9,
+      "rf_pred": 954.17
+    },
+    {
+      "date": "2016-12-06",
+      "region": "Midwest",
+      "actual": 2524.94,
+      "gb_pred": 2528.19,
+      "rf_pred": 2539.51
+    },
+    {
+      "date": "2016-12-07",
+      "region": "Southeast",
+      "actual": 1487.16,
+      "gb_pred": 1503.52,
+      "rf_pred": 1494.41
+    },
+    {
+      "date": "2016-12-07",
+      "region": "West",
+      "actual": 3062.53,
+      "gb_pred": 3107.09,
+      "rf_pred": 3078.52
+    },
+    {
+      "date": "2016-12-07",
+      "region": "Northeast",
+      "actual": 1721.69,
+      "gb_pred": 1732.38,
+      "rf_pred": 1726.77
+    },
+    {
+      "date": "2016-12-07",
+      "region": "Northeast",
+      "actual": 1374.38,
+      "gb_pred": 1361.6,
+      "rf_pred": 1341.72
+    },
+    {
+      "date": "2016-12-07",
+      "region": "Midwest",
+      "actual": 2662.27,
+      "gb_pred": 2668.27,
+      "rf_pred": 2668.39
+    },
+    {
+      "date": "2016-12-07",
+      "region": "Southeast",
+      "actual": 3123.92,
+      "gb_pred": 3181.31,
+      "rf_pred": 3145.28
+    },
+    {
+      "date": "2016-12-07",
+      "region": "Northeast",
+      "actual": 1959.49,
+      "gb_pred": 1946.46,
+      "rf_pred": 1957.16
+    },
+    {
+      "date": "2016-12-08",
+      "region": "Southeast",
+      "actual": 2716.57,
+      "gb_pred": 2717.57,
+      "rf_pred": 2717.79
+    },
+    {
+      "date": "2016-12-08",
+      "region": "Northeast",
+      "actual": 4051.74,
+      "gb_pred": 4085.97,
+      "rf_pred": 4062.11
+    },
+    {
+      "date": "2016-12-08",
+      "region": "Northeast",
+      "actual": 2766.0,
+      "gb_pred": 2780.08,
+      "rf_pred": 2769.98
+    },
+    {
+      "date": "2016-12-08",
+      "region": "Southeast",
+      "actual": 1716.7,
+      "gb_pred": 1713.28,
+      "rf_pred": 1719.57
+    },
+    {
+      "date": "2016-12-08",
+      "region": "Southeast",
+      "actual": 2592.35,
+      "gb_pred": 2583.63,
+      "rf_pred": 2586.45
+    },
+    {
+      "date": "2016-12-08",
+      "region": "West",
+      "actual": 2895.67,
+      "gb_pred": 2876.38,
+      "rf_pred": 2889.07
+    },
+    {
+      "date": "2016-12-08",
+      "region": "Midwest",
+      "actual": 2668.54,
+      "gb_pred": 2675.11,
+      "rf_pred": 2677.74
+    },
+    {
+      "date": "2016-12-09",
+      "region": "Southeast",
+      "actual": 2617.29,
+      "gb_pred": 2641.51,
+      "rf_pred": 2628.53
+    },
+    {
+      "date": "2016-12-09",
+      "region": "West",
+      "actual": 1235.81,
+      "gb_pred": 1228.34,
+      "rf_pred": 1210.44
+    },
+    {
+      "date": "2016-12-09",
+      "region": "Midwest",
+      "actual": 1735.06,
+      "gb_pred": 1726.88,
+      "rf_pred": 1726.04
+    },
+    {
+      "date": "2016-12-09",
+      "region": "Southeast",
+      "actual": 2277.74,
+      "gb_pred": 2266.52,
+      "rf_pred": 2299.96
+    },
+    {
+      "date": "2016-12-09",
+      "region": "Southeast",
+      "actual": 1915.32,
+      "gb_pred": 1913.17,
+      "rf_pred": 1918.65
+    },
+    {
+      "date": "2016-12-09",
+      "region": "Southeast",
+      "actual": 872.49,
+      "gb_pred": 873.67,
+      "rf_pred": 852.75
+    },
+    {
+      "date": "2016-12-09",
+      "region": "Northeast",
+      "actual": 1969.36,
+      "gb_pred": 1960.36,
+      "rf_pred": 1941.4
+    },
+    {
+      "date": "2016-12-10",
+      "region": "Southeast",
+      "actual": 2632.93,
+      "gb_pred": 2626.44,
+      "rf_pred": 2634.11
+    },
+    {
+      "date": "2016-12-10",
+      "region": "West",
+      "actual": 710.0,
+      "gb_pred": 710.95,
+      "rf_pred": 691.07
+    },
+    {
+      "date": "2016-12-10",
+      "region": "Southeast",
+      "actual": 2155.98,
+      "gb_pred": 2160.36,
+      "rf_pred": 2179.18
+    },
+    {
+      "date": "2016-12-10",
+      "region": "Northeast",
+      "actual": 1040.1,
+      "gb_pred": 1018.67,
+      "rf_pred": 1029.54
+    },
+    {
+      "date": "2016-12-10",
+      "region": "West",
+      "actual": 2567.5,
+      "gb_pred": 2564.37,
+      "rf_pred": 2567.55
+    },
+    {
+      "date": "2016-12-10",
+      "region": "Southeast",
+      "actual": 2744.08,
+      "gb_pred": 2730.99,
+      "rf_pred": 2732.66
+    },
+    {
+      "date": "2016-12-10",
+      "region": "Southeast",
+      "actual": 56.84,
+      "gb_pred": 95.39,
+      "rf_pred": 51.0
+    },
+    {
+      "date": "2016-12-10",
+      "region": "West",
+      "actual": 1686.27,
+      "gb_pred": 1656.52,
+      "rf_pred": 1669.71
+    },
+    {
+      "date": "2016-12-10",
+      "region": "Midwest",
+      "actual": 2734.83,
+      "gb_pred": 2719.44,
+      "rf_pred": 2724.26
+    },
+    {
+      "date": "2016-12-10",
+      "region": "Midwest",
+      "actual": 515.38,
+      "gb_pred": 528.45,
+      "rf_pred": 524.88
+    },
+    {
+      "date": "2016-12-10",
+      "region": "West",
+      "actual": 2129.24,
+      "gb_pred": 2139.92,
+      "rf_pred": 2175.12
+    },
+    {
+      "date": "2016-12-11",
+      "region": "West",
+      "actual": 1749.82,
+      "gb_pred": 1721.1,
+      "rf_pred": 1727.8
+    },
+    {
+      "date": "2016-12-11",
+      "region": "West",
+      "actual": 1917.77,
+      "gb_pred": 1941.83,
+      "rf_pred": 1904.07
+    },
+    {
+      "date": "2016-12-11",
+      "region": "Midwest",
+      "actual": 2672.88,
+      "gb_pred": 2668.29,
+      "rf_pred": 2685.64
+    },
+    {
+      "date": "2016-12-11",
+      "region": "Northeast",
+      "actual": 2634.22,
+      "gb_pred": 2654.89,
+      "rf_pred": 2636.52
+    },
+    {
+      "date": "2016-12-11",
+      "region": "Northeast",
+      "actual": 2114.23,
+      "gb_pred": 2098.94,
+      "rf_pred": 2089.4
+    },
+    {
+      "date": "2016-12-11",
+      "region": "Midwest",
+      "actual": 2866.47,
+      "gb_pred": 2846.9,
+      "rf_pred": 2856.9
+    },
+    {
+      "date": "2016-12-11",
+      "region": "Southeast",
+      "actual": 1055.14,
+      "gb_pred": 1068.04,
+      "rf_pred": 1053.45
+    },
+    {
+      "date": "2016-12-11",
+      "region": "Northeast",
+      "actual": 1744.22,
+      "gb_pred": 1752.63,
+      "rf_pred": 1742.41
+    },
+    {
+      "date": "2016-12-11",
+      "region": "Southeast",
+      "actual": 2540.0,
+      "gb_pred": 2536.51,
+      "rf_pred": 2544.78
+    },
+    {
+      "date": "2016-12-11",
+      "region": "Southeast",
+      "actual": 19195.48,
+      "gb_pred": 19252.43,
+      "rf_pred": 17607.49
+    },
+    {
+      "date": "2016-12-11",
+      "region": "West",
+      "actual": 2560.66,
+      "gb_pred": 2557.15,
+      "rf_pred": 2568.37
+    },
+    {
+      "date": "2016-12-12",
+      "region": "Northeast",
+      "actual": 1517.23,
+      "gb_pred": 1552.93,
+      "rf_pred": 1556.76
+    },
+    {
+      "date": "2016-12-12",
+      "region": "Northeast",
+      "actual": 819.63,
+      "gb_pred": 811.85,
+      "rf_pred": 829.16
+    },
+    {
+      "date": "2016-12-12",
+      "region": "Northeast",
+      "actual": 1208.61,
+      "gb_pred": 1231.35,
+      "rf_pred": 1188.92
+    },
+    {
+      "date": "2016-12-12",
+      "region": "West",
+      "actual": 1089.08,
+      "gb_pred": 1074.81,
+      "rf_pred": 1069.84
+    },
+    {
+      "date": "2016-12-12",
+      "region": "Northeast",
+      "actual": 2924.34,
+      "gb_pred": 2895.35,
+      "rf_pred": 2892.18
+    },
+    {
+      "date": "2016-12-12",
+      "region": "Midwest",
+      "actual": 1804.18,
+      "gb_pred": 1797.61,
+      "rf_pred": 1799.59
+    },
+    {
+      "date": "2016-12-13",
+      "region": "Midwest",
+      "actual": 726.36,
+      "gb_pred": 715.03,
+      "rf_pred": 718.9
+    },
+    {
+      "date": "2016-12-13",
+      "region": "Northeast",
+      "actual": 1682.49,
+      "gb_pred": 1687.09,
+      "rf_pred": 1688.11
+    },
+    {
+      "date": "2016-12-13",
+      "region": "Southeast",
+      "actual": 2046.42,
+      "gb_pred": 2040.04,
+      "rf_pred": 2051.72
+    },
+    {
+      "date": "2016-12-13",
+      "region": "West",
+      "actual": 3451.24,
+      "gb_pred": 3435.28,
+      "rf_pred": 3435.88
+    },
+    {
+      "date": "2016-12-13",
+      "region": "Northeast",
+      "actual": 4393.44,
+      "gb_pred": 4451.97,
+      "rf_pred": 4589.45
+    },
+    {
+      "date": "2016-12-13",
+      "region": "Midwest",
+      "actual": 1746.64,
+      "gb_pred": 1752.73,
+      "rf_pred": 1757.2
+    },
+    {
+      "date": "2016-12-13",
+      "region": "West",
+      "actual": 2795.45,
+      "gb_pred": 2776.35,
+      "rf_pred": 2783.22
+    },
+    {
+      "date": "2016-12-13",
+      "region": "Northeast",
+      "actual": 982.27,
+      "gb_pred": 976.83,
+      "rf_pred": 987.7
+    },
+    {
+      "date": "2016-12-13",
+      "region": "Northeast",
+      "actual": 1045.44,
+      "gb_pred": 1000.04,
+      "rf_pred": 1004.19
+    },
+    {
+      "date": "2016-12-14",
+      "region": "Southeast",
+      "actual": 1684.36,
+      "gb_pred": 1688.51,
+      "rf_pred": 1690.27
+    },
+    {
+      "date": "2016-12-14",
+      "region": "Southeast",
+      "actual": 1011.86,
+      "gb_pred": 1006.75,
+      "rf_pred": 1025.07
+    },
+    {
+      "date": "2016-12-14",
+      "region": "West",
+      "actual": 2686.16,
+      "gb_pred": 2696.65,
+      "rf_pred": 2677.67
+    },
+    {
+      "date": "2016-12-14",
+      "region": "Midwest",
+      "actual": 3645.59,
+      "gb_pred": 3354.11,
+      "rf_pred": 3008.45
+    },
+    {
+      "date": "2016-12-14",
+      "region": "Northeast",
+      "actual": 869.03,
+      "gb_pred": 865.22,
+      "rf_pred": 867.48
+    },
+    {
+      "date": "2016-12-14",
+      "region": "Southeast",
+      "actual": 3087.44,
+      "gb_pred": 3050.96,
+      "rf_pred": 3098.14
+    },
+    {
+      "date": "2016-12-15",
+      "region": "Midwest",
+      "actual": 3724.7,
+      "gb_pred": 3565.25,
+      "rf_pred": 3651.62
+    },
+    {
+      "date": "2016-12-15",
+      "region": "West",
+      "actual": 2787.83,
+      "gb_pred": 2788.81,
+      "rf_pred": 2791.92
+    },
+    {
+      "date": "2016-12-15",
+      "region": "Southeast",
+      "actual": 1839.06,
+      "gb_pred": 1822.92,
+      "rf_pred": 1843.53
+    },
+    {
+      "date": "2016-12-15",
+      "region": "Northeast",
+      "actual": 885.57,
+      "gb_pred": 892.48,
+      "rf_pred": 858.3
+    },
+    {
+      "date": "2016-12-15",
+      "region": "Northeast",
+      "actual": 2218.77,
+      "gb_pred": 2195.77,
+      "rf_pred": 2206.3
+    },
+    {
+      "date": "2016-12-15",
+      "region": "Northeast",
+      "actual": 1690.6,
+      "gb_pred": 1689.43,
+      "rf_pred": 1685.8
+    },
+    {
+      "date": "2016-12-15",
+      "region": "Northeast",
+      "actual": 2320.35,
+      "gb_pred": 2333.62,
+      "rf_pred": 2354.52
+    },
+    {
+      "date": "2016-12-15",
+      "region": "Northeast",
+      "actual": 2124.09,
+      "gb_pred": 2127.81,
+      "rf_pred": 2114.83
+    },
+    {
+      "date": "2016-12-15",
+      "region": "West",
+      "actual": 1100.6,
+      "gb_pred": 1101.31,
+      "rf_pred": 1103.47
+    },
+    {
+      "date": "2016-12-15",
+      "region": "Southeast",
+      "actual": 407.75,
+      "gb_pred": 396.56,
+      "rf_pred": 386.41
+    },
+    {
+      "date": "2016-12-15",
+      "region": "Midwest",
+      "actual": 1357.28,
+      "gb_pred": 1352.06,
+      "rf_pred": 1409.87
+    },
+    {
+      "date": "2016-12-15",
+      "region": "Southeast",
+      "actual": 3672.92,
+      "gb_pred": 3639.87,
+      "rf_pred": 3600.03
+    },
+    {
+      "date": "2016-12-15",
+      "region": "Northeast",
+      "actual": 1475.67,
+      "gb_pred": 1494.66,
+      "rf_pred": 1257.02
+    },
+    {
+      "date": "2016-12-16",
+      "region": "Southeast",
+      "actual": 2656.12,
+      "gb_pred": 2636.02,
+      "rf_pred": 2641.28
+    },
+    {
+      "date": "2016-12-16",
+      "region": "West",
+      "actual": 2900.91,
+      "gb_pred": 2882.38,
+      "rf_pred": 2874.85
+    },
+    {
+      "date": "2016-12-16",
+      "region": "Southeast",
+      "actual": 2589.88,
+      "gb_pred": 2594.33,
+      "rf_pred": 2594.74
+    },
+    {
+      "date": "2016-12-16",
+      "region": "Southeast",
+      "actual": 2224.39,
+      "gb_pred": 2257.65,
+      "rf_pred": 2241.58
+    },
+    {
+      "date": "2016-12-16",
+      "region": "West",
+      "actual": 2022.58,
+      "gb_pred": 2023.23,
+      "rf_pred": 2031.81
+    },
+    {
+      "date": "2016-12-16",
+      "region": "Northeast",
+      "actual": 1758.04,
+      "gb_pred": 1751.84,
+      "rf_pred": 1767.26
+    },
+    {
+      "date": "2016-12-17",
+      "region": "Midwest",
+      "actual": 1190.21,
+      "gb_pred": 1146.03,
+      "rf_pred": 1131.5
+    },
+    {
+      "date": "2016-12-17",
+      "region": "West",
+      "actual": 10534.15,
+      "gb_pred": 9807.51,
+      "rf_pred": 8683.53
+    },
+    {
+      "date": "2016-12-17",
+      "region": "Southeast",
+      "actual": 3053.91,
+      "gb_pred": 3121.76,
+      "rf_pred": 3122.07
+    },
+    {
+      "date": "2016-12-17",
+      "region": "Southeast",
+      "actual": 459.12,
+      "gb_pred": 474.0,
+      "rf_pred": 493.26
+    },
+    {
+      "date": "2016-12-17",
+      "region": "Southeast",
+      "actual": 2577.64,
+      "gb_pred": 2556.95,
+      "rf_pred": 2537.94
+    },
+    {
+      "date": "2016-12-17",
+      "region": "West",
+      "actual": 2619.16,
+      "gb_pred": 2624.64,
+      "rf_pred": 2638.82
+    },
+    {
+      "date": "2016-12-17",
+      "region": "Southeast",
+      "actual": 3088.84,
+      "gb_pred": 3121.39,
+      "rf_pred": 3135.29
+    },
+    {
+      "date": "2016-12-17",
+      "region": "Midwest",
+      "actual": 1636.32,
+      "gb_pred": 1634.16,
+      "rf_pred": 1619.57
+    },
+    {
+      "date": "2016-12-17",
+      "region": "Midwest",
+      "actual": 3949.07,
+      "gb_pred": 3909.79,
+      "rf_pred": 3913.9
+    },
+    {
+      "date": "2016-12-17",
+      "region": "Northeast",
+      "actual": 1789.18,
+      "gb_pred": 1786.71,
+      "rf_pred": 1788.48
+    },
+    {
+      "date": "2016-12-17",
+      "region": "West",
+      "actual": 1937.19,
+      "gb_pred": 1941.62,
+      "rf_pred": 1930.91
+    },
+    {
+      "date": "2016-12-17",
+      "region": "Northeast",
+      "actual": 2314.36,
+      "gb_pred": 2337.4,
+      "rf_pred": 2323.59
+    },
+    {
+      "date": "2016-12-18",
+      "region": "Northeast",
+      "actual": 2419.54,
+      "gb_pred": 2408.16,
+      "rf_pred": 2375.94
+    },
+    {
+      "date": "2016-12-18",
+      "region": "Northeast",
+      "actual": 2547.53,
+      "gb_pred": 2546.06,
+      "rf_pred": 2560.91
+    },
+    {
+      "date": "2016-12-18",
+      "region": "West",
+      "actual": 1235.69,
+      "gb_pred": 1224.96,
+      "rf_pred": 1208.24
+    },
+    {
+      "date": "2016-12-18",
+      "region": "Northeast",
+      "actual": 2710.44,
+      "gb_pred": 2703.64,
+      "rf_pred": 2704.36
+    },
+    {
+      "date": "2016-12-18",
+      "region": "Southeast",
+      "actual": 904.31,
+      "gb_pred": 908.91,
+      "rf_pred": 884.7
+    },
+    {
+      "date": "2016-12-18",
+      "region": "Southeast",
+      "actual": 1821.71,
+      "gb_pred": 1812.83,
+      "rf_pred": 1816.87
+    },
+    {
+      "date": "2016-12-18",
+      "region": "Northeast",
+      "actual": 2581.19,
+      "gb_pred": 2592.44,
+      "rf_pred": 2588.58
+    },
+    {
+      "date": "2016-12-18",
+      "region": "West",
+      "actual": 1845.3,
+      "gb_pred": 1860.16,
+      "rf_pred": 1864.0
+    },
+    {
+      "date": "2016-12-18",
+      "region": "Midwest",
+      "actual": 2076.41,
+      "gb_pred": 2086.82,
+      "rf_pred": 2072.34
+    },
+    {
+      "date": "2016-12-19",
+      "region": "West",
+      "actual": 2761.98,
+      "gb_pred": 2770.73,
+      "rf_pred": 2817.23
+    },
+    {
+      "date": "2016-12-19",
+      "region": "West",
+      "actual": 1497.0,
+      "gb_pred": 1490.33,
+      "rf_pred": 1533.64
+    },
+    {
+      "date": "2016-12-19",
+      "region": "West",
+      "actual": 2541.83,
+      "gb_pred": 2540.15,
+      "rf_pred": 2542.12
+    },
+    {
+      "date": "2016-12-19",
+      "region": "Northeast",
+      "actual": 902.3,
+      "gb_pred": 895.62,
+      "rf_pred": 914.09
+    },
+    {
+      "date": "2016-12-19",
+      "region": "West",
+      "actual": 1146.37,
+      "gb_pred": 1158.66,
+      "rf_pred": 1165.42
+    },
+    {
+      "date": "2016-12-19",
+      "region": "West",
+      "actual": 2648.02,
+      "gb_pred": 2655.16,
+      "rf_pred": 2660.31
+    },
+    {
+      "date": "2016-12-19",
+      "region": "Midwest",
+      "actual": 1318.64,
+      "gb_pred": 1298.39,
+      "rf_pred": 1307.9
+    },
+    {
+      "date": "2016-12-19",
+      "region": "Southeast",
+      "actual": 1832.32,
+      "gb_pred": 1835.8,
+      "rf_pred": 1830.02
+    },
+    {
+      "date": "2016-12-19",
+      "region": "West",
+      "actual": 1721.49,
+      "gb_pred": 1665.15,
+      "rf_pred": 1676.7
+    },
+    {
+      "date": "2016-12-20",
+      "region": "West",
+      "actual": 9394.59,
+      "gb_pred": 8738.95,
+      "rf_pred": 8466.09
+    },
+    {
+      "date": "2016-12-20",
+      "region": "Northeast",
+      "actual": 1032.88,
+      "gb_pred": 1004.39,
+      "rf_pred": 1015.78
+    },
+    {
+      "date": "2016-12-20",
+      "region": "West",
+      "actual": 908.42,
+      "gb_pred": 916.38,
+      "rf_pred": 903.59
+    },
+    {
+      "date": "2016-12-20",
+      "region": "Northeast",
+      "actual": 2504.98,
+      "gb_pred": 2512.54,
+      "rf_pred": 2526.6
+    },
+    {
+      "date": "2016-12-20",
+      "region": "Northeast",
+      "actual": 2048.65,
+      "gb_pred": 2027.08,
+      "rf_pred": 2028.15
+    },
+    {
+      "date": "2016-12-20",
+      "region": "Southeast",
+      "actual": 2639.25,
+      "gb_pred": 2638.74,
+      "rf_pred": 2648.14
+    },
+    {
+      "date": "2016-12-20",
+      "region": "Southeast",
+      "actual": 2628.02,
+      "gb_pred": 2611.54,
+      "rf_pred": 2625.76
+    },
+    {
+      "date": "2016-12-20",
+      "region": "West",
+      "actual": 1514.57,
+      "gb_pred": 1528.11,
+      "rf_pred": 1511.43
+    },
+    {
+      "date": "2016-12-20",
+      "region": "West",
+      "actual": 1889.06,
+      "gb_pred": 1909.15,
+      "rf_pred": 1888.9
+    },
+    {
+      "date": "2016-12-20",
+      "region": "Southeast",
+      "actual": 2703.02,
+      "gb_pred": 2707.97,
+      "rf_pred": 2691.45
+    },
+    {
+      "date": "2016-12-20",
+      "region": "Northeast",
+      "actual": 2654.77,
+      "gb_pred": 2658.2,
+      "rf_pred": 2674.54
+    },
+    {
+      "date": "2016-12-21",
+      "region": "Midwest",
+      "actual": 1936.39,
+      "gb_pred": 1943.98,
+      "rf_pred": 1945.89
+    },
+    {
+      "date": "2016-12-21",
+      "region": "Southeast",
+      "actual": 1835.98,
+      "gb_pred": 1851.4,
+      "rf_pred": 1846.58
+    },
+    {
+      "date": "2016-12-21",
+      "region": "Southeast",
+      "actual": 4048.97,
+      "gb_pred": 3982.34,
+      "rf_pred": 3421.98
+    },
+    {
+      "date": "2016-12-21",
+      "region": "Midwest",
+      "actual": 2469.46,
+      "gb_pred": 2483.96,
+      "rf_pred": 2486.4
+    },
+    {
+      "date": "2016-12-21",
+      "region": "West",
+      "actual": 2734.02,
+      "gb_pred": 2733.07,
+      "rf_pred": 2735.6
+    },
+    {
+      "date": "2016-12-21",
+      "region": "West",
+      "actual": 1706.72,
+      "gb_pred": 1713.28,
+      "rf_pred": 1708.13
+    },
+    {
+      "date": "2016-12-21",
+      "region": "Northeast",
+      "actual": 2734.59,
+      "gb_pred": 2735.52,
+      "rf_pred": 2735.0
+    },
+    {
+      "date": "2016-12-21",
+      "region": "Northeast",
+      "actual": 26055.46,
+      "gb_pred": 23769.46,
+      "rf_pred": 22122.72
+    },
+    {
+      "date": "2016-12-21",
+      "region": "West",
+      "actual": 2542.5,
+      "gb_pred": 2539.31,
+      "rf_pred": 2545.19
+    },
+    {
+      "date": "2016-12-21",
+      "region": "Midwest",
+      "actual": 1954.13,
+      "gb_pred": 1966.46,
+      "rf_pred": 1942.04
+    },
+    {
+      "date": "2016-12-21",
+      "region": "Northeast",
+      "actual": 1797.87,
+      "gb_pred": 1802.54,
+      "rf_pred": 1798.48
+    },
+    {
+      "date": "2016-12-22",
+      "region": "Southeast",
+      "actual": 2544.95,
+      "gb_pred": 2534.06,
+      "rf_pred": 2547.16
+    },
+    {
+      "date": "2016-12-22",
+      "region": "Southeast",
+      "actual": 2457.58,
+      "gb_pred": 2461.99,
+      "rf_pred": 2474.65
+    },
+    {
+      "date": "2016-12-22",
+      "region": "Midwest",
+      "actual": 526.63,
+      "gb_pred": 545.74,
+      "rf_pred": 521.78
+    },
+    {
+      "date": "2016-12-22",
+      "region": "Northeast",
+      "actual": 2440.31,
+      "gb_pred": 2446.87,
+      "rf_pred": 2438.57
+    },
+    {
+      "date": "2016-12-22",
+      "region": "West",
+      "actual": 2621.72,
+      "gb_pred": 2625.99,
+      "rf_pred": 2621.73
+    },
+    {
+      "date": "2016-12-22",
+      "region": "West",
+      "actual": 1879.09,
+      "gb_pred": 1875.62,
+      "rf_pred": 1877.77
+    },
+    {
+      "date": "2016-12-22",
+      "region": "West",
+      "actual": 3642.47,
+      "gb_pred": 3762.4,
+      "rf_pred": 3730.79
+    },
+    {
+      "date": "2016-12-22",
+      "region": "Northeast",
+      "actual": 2372.11,
+      "gb_pred": 2357.39,
+      "rf_pred": 2359.89
+    },
+    {
+      "date": "2016-12-22",
+      "region": "Northeast",
+      "actual": 2753.99,
+      "gb_pred": 2778.64,
+      "rf_pred": 2765.54
+    },
+    {
+      "date": "2016-12-23",
+      "region": "Southeast",
+      "actual": 935.51,
+      "gb_pred": 909.25,
+      "rf_pred": 930.75
+    },
+    {
+      "date": "2016-12-23",
+      "region": "Southeast",
+      "actual": 798.81,
+      "gb_pred": 808.5,
+      "rf_pred": 805.99
+    },
+    {
+      "date": "2016-12-23",
+      "region": "Midwest",
+      "actual": 2892.01,
+      "gb_pred": 2870.48,
+      "rf_pred": 2876.44
+    },
+    {
+      "date": "2016-12-23",
+      "region": "West",
+      "actual": 1928.44,
+      "gb_pred": 1926.86,
+      "rf_pred": 1929.03
+    },
+    {
+      "date": "2016-12-23",
+      "region": "Southeast",
+      "actual": 758.25,
+      "gb_pred": 746.41,
+      "rf_pred": 750.35
+    },
+    {
+      "date": "2016-12-23",
+      "region": "Northeast",
+      "actual": 1679.28,
+      "gb_pred": 1689.12,
+      "rf_pred": 1694.91
+    },
+    {
+      "date": "2016-12-23",
+      "region": "West",
+      "actual": 2092.06,
+      "gb_pred": 2130.48,
+      "rf_pred": 2092.68
+    },
+    {
+      "date": "2016-12-23",
+      "region": "Northeast",
+      "actual": 1596.91,
+      "gb_pred": 1610.25,
+      "rf_pred": 1603.93
+    },
+    {
+      "date": "2016-12-23",
+      "region": "Southeast",
+      "actual": 3137.91,
+      "gb_pred": 3146.61,
+      "rf_pred": 3120.24
+    },
+    {
+      "date": "2016-12-23",
+      "region": "West",
+      "actual": 2290.4,
+      "gb_pred": 2287.59,
+      "rf_pred": 2294.87
+    },
+    {
+      "date": "2016-12-24",
+      "region": "Northeast",
+      "actual": 1746.66,
+      "gb_pred": 1738.34,
+      "rf_pred": 1753.99
+    },
+    {
+      "date": "2016-12-24",
+      "region": "Northeast",
+      "actual": 1719.28,
+      "gb_pred": 1676.27,
+      "rf_pred": 1642.42
+    },
+    {
+      "date": "2016-12-24",
+      "region": "Southeast",
+      "actual": 1303.16,
+      "gb_pred": 1262.16,
+      "rf_pred": 1266.37
+    },
+    {
+      "date": "2016-12-24",
+      "region": "West",
+      "actual": 3055.15,
+      "gb_pred": 2988.98,
+      "rf_pred": 3013.67
+    },
+    {
+      "date": "2016-12-24",
+      "region": "Southeast",
+      "actual": 531.25,
+      "gb_pred": 586.01,
+      "rf_pred": 572.57
+    },
+    {
+      "date": "2016-12-24",
+      "region": "Northeast",
+      "actual": 3308.77,
+      "gb_pred": 3235.72,
+      "rf_pred": 3246.24
+    },
+    {
+      "date": "2016-12-24",
+      "region": "Northeast",
+      "actual": 2928.99,
+      "gb_pred": 2905.31,
+      "rf_pred": 2909.71
+    },
+    {
+      "date": "2016-12-25",
+      "region": "West",
+      "actual": 1932.87,
+      "gb_pred": 1945.16,
+      "rf_pred": 1931.38
+    },
+    {
+      "date": "2016-12-25",
+      "region": "Midwest",
+      "actual": 2799.82,
+      "gb_pred": 2794.41,
+      "rf_pred": 2789.5
+    },
+    {
+      "date": "2016-12-25",
+      "region": "Northeast",
+      "actual": 7474.32,
+      "gb_pred": 6905.64,
+      "rf_pred": 7550.53
+    },
+    {
+      "date": "2016-12-25",
+      "region": "Southeast",
+      "actual": 2624.93,
+      "gb_pred": 2586.72,
+      "rf_pred": 2580.87
+    },
+    {
+      "date": "2016-12-25",
+      "region": "Midwest",
+      "actual": 2583.92,
+      "gb_pred": 2542.14,
+      "rf_pred": 2548.25
+    },
+    {
+      "date": "2016-12-25",
+      "region": "Northeast",
+      "actual": 2641.06,
+      "gb_pred": 2658.22,
+      "rf_pred": 2643.95
+    },
+    {
+      "date": "2016-12-25",
+      "region": "Southeast",
+      "actual": 2238.47,
+      "gb_pred": 2238.11,
+      "rf_pred": 2218.96
+    },
+    {
+      "date": "2016-12-26",
+      "region": "Southeast",
+      "actual": 1678.8,
+      "gb_pred": 1663.03,
+      "rf_pred": 1670.66
+    },
+    {
+      "date": "2016-12-26",
+      "region": "Southeast",
+      "actual": 2817.81,
+      "gb_pred": 2780.36,
+      "rf_pred": 2789.09
+    },
+    {
+      "date": "2016-12-26",
+      "region": "Southeast",
+      "actual": 89.32,
+      "gb_pred": 105.7,
+      "rf_pred": 84.71
+    },
+    {
+      "date": "2016-12-26",
+      "region": "Northeast",
+      "actual": 3106.95,
+      "gb_pred": 3082.18,
+      "rf_pred": 3101.23
+    },
+    {
+      "date": "2016-12-26",
+      "region": "Northeast",
+      "actual": 1995.8,
+      "gb_pred": 1978.78,
+      "rf_pred": 1998.46
+    },
+    {
+      "date": "2016-12-26",
+      "region": "West",
+      "actual": 232207.07,
+      "gb_pred": 98439.21,
+      "rf_pred": 90651.85
+    },
+    {
+      "date": "2016-12-26",
+      "region": "Northeast",
+      "actual": 2766.71,
+      "gb_pred": 2760.92,
+      "rf_pred": 2768.17
+    },
+    {
+      "date": "2016-12-26",
+      "region": "West",
+      "actual": 2747.96,
+      "gb_pred": 2745.96,
+      "rf_pred": 2755.44
+    },
+    {
+      "date": "2016-12-26",
+      "region": "West",
+      "actual": 1854.92,
+      "gb_pred": 1820.54,
+      "rf_pred": 1834.71
+    },
+    {
+      "date": "2016-12-26",
+      "region": "Southeast",
+      "actual": 2023.84,
+      "gb_pred": 2072.51,
+      "rf_pred": 2066.75
+    },
+    {
+      "date": "2016-12-26",
+      "region": "Midwest",
+      "actual": 1267.22,
+      "gb_pred": 1209.72,
+      "rf_pred": 1177.72
+    },
+    {
+      "date": "2016-12-26",
+      "region": "Southeast",
+      "actual": 2677.35,
+      "gb_pred": 2664.15,
+      "rf_pred": 2671.41
+    },
+    {
+      "date": "2016-12-26",
+      "region": "Southeast",
+      "actual": 1504.5,
+      "gb_pred": 1541.21,
+      "rf_pred": 1487.59
+    },
+    {
+      "date": "2016-12-27",
+      "region": "Northeast",
+      "actual": 7844.29,
+      "gb_pred": 7547.3,
+      "rf_pred": 7383.8
+    },
+    {
+      "date": "2016-12-27",
+      "region": "West",
+      "actual": 2502.58,
+      "gb_pred": 2501.34,
+      "rf_pred": 2484.77
+    },
+    {
+      "date": "2016-12-27",
+      "region": "Midwest",
+      "actual": 2654.81,
+      "gb_pred": 2663.11,
+      "rf_pred": 2653.29
+    },
+    {
+      "date": "2016-12-27",
+      "region": "Midwest",
+      "actual": 953.5,
+      "gb_pred": 912.37,
+      "rf_pred": 885.78
+    },
+    {
+      "date": "2016-12-27",
+      "region": "Midwest",
+      "actual": 1988.65,
+      "gb_pred": 1996.31,
+      "rf_pred": 1998.75
+    },
+    {
+      "date": "2016-12-27",
+      "region": "Southeast",
+      "actual": 2826.87,
+      "gb_pred": 2771.87,
+      "rf_pred": 2765.45
+    },
+    {
+      "date": "2016-12-27",
+      "region": "Southeast",
+      "actual": 1629.94,
+      "gb_pred": 1596.16,
+      "rf_pred": 1639.88
+    },
+    {
+      "date": "2016-12-28",
+      "region": "Midwest",
+      "actual": 2393.61,
+      "gb_pred": 2426.21,
+      "rf_pred": 2423.84
+    },
+    {
+      "date": "2016-12-28",
+      "region": "Southeast",
+      "actual": 2906.68,
+      "gb_pred": 2929.59,
+      "rf_pred": 2931.53
+    },
+    {
+      "date": "2016-12-28",
+      "region": "Northeast",
+      "actual": 2393.34,
+      "gb_pred": 2396.14,
+      "rf_pred": 2412.74
+    },
+    {
+      "date": "2016-12-28",
+      "region": "West",
+      "actual": 3446.13,
+      "gb_pred": 3369.45,
+      "rf_pred": 3409.72
+    },
+    {
+      "date": "2016-12-28",
+      "region": "Southeast",
+      "actual": 1533.36,
+      "gb_pred": 1537.78,
+      "rf_pred": 1529.2
+    },
+    {
+      "date": "2016-12-28",
+      "region": "Northeast",
+      "actual": 2500.05,
+      "gb_pred": 2506.27,
+      "rf_pred": 2502.42
+    },
+    {
+      "date": "2016-12-28",
+      "region": "West",
+      "actual": 1922.16,
+      "gb_pred": 1925.53,
+      "rf_pred": 1912.49
+    },
+    {
+      "date": "2016-12-28",
+      "region": "Southeast",
+      "actual": 2051.16,
+      "gb_pred": 2094.26,
+      "rf_pred": 2116.28
+    },
+    {
+      "date": "2016-12-28",
+      "region": "West",
+      "actual": 2670.97,
+      "gb_pred": 2658.55,
+      "rf_pred": 2683.13
+    },
+    {
+      "date": "2016-12-28",
+      "region": "Northeast",
+      "actual": 3831.68,
+      "gb_pred": 3748.99,
+      "rf_pred": 3780.64
+    },
+    {
+      "date": "2016-12-28",
+      "region": "West",
+      "actual": 3040.31,
+      "gb_pred": 2972.01,
+      "rf_pred": 3032.35
+    },
+    {
+      "date": "2016-12-28",
+      "region": "Southeast",
+      "actual": 1113.29,
+      "gb_pred": 1090.62,
+      "rf_pred": 1094.31
+    },
+    {
+      "date": "2016-12-28",
+      "region": "West",
+      "actual": 2486.43,
+      "gb_pred": 2489.31,
+      "rf_pred": 2471.5
+    },
+    {
+      "date": "2016-12-29",
+      "region": "Northeast",
+      "actual": 898.69,
+      "gb_pred": 898.78,
+      "rf_pred": 884.99
+    },
+    {
+      "date": "2016-12-29",
+      "region": "West",
+      "actual": 8006.71,
+      "gb_pred": 7780.7,
+      "rf_pred": 7612.09
+    },
+    {
+      "date": "2016-12-29",
+      "region": "Midwest",
+      "actual": 1870.35,
+      "gb_pred": 1902.64,
+      "rf_pred": 1877.46
+    },
+    {
+      "date": "2016-12-29",
+      "region": "Southeast",
+      "actual": 1891.6,
+      "gb_pred": 1875.25,
+      "rf_pred": 1895.29
+    },
+    {
+      "date": "2016-12-29",
+      "region": "Midwest",
+      "actual": 6337.38,
+      "gb_pred": 6212.54,
+      "rf_pred": 6417.72
+    },
+    {
+      "date": "2016-12-29",
+      "region": "Southeast",
+      "actual": 1432.93,
+      "gb_pred": 1456.71,
+      "rf_pred": 1412.36
+    },
+    {
+      "date": "2016-12-29",
+      "region": "Southeast",
+      "actual": 1945.29,
+      "gb_pred": 1935.73,
+      "rf_pred": 1936.13
+    },
+    {
+      "date": "2016-12-30",
+      "region": "Northeast",
+      "actual": 2964.69,
+      "gb_pred": 2923.55,
+      "rf_pred": 2932.27
+    },
+    {
+      "date": "2016-12-30",
+      "region": "West",
+      "actual": 1003.05,
+      "gb_pred": 1056.35,
+      "rf_pred": 1040.75
+    },
+    {
+      "date": "2016-12-30",
+      "region": "Southeast",
+      "actual": 1280.59,
+      "gb_pred": 1297.08,
+      "rf_pred": 1373.38
+    },
+    {
+      "date": "2016-12-30",
+      "region": "Northeast",
+      "actual": 2485.66,
+      "gb_pred": 2490.49,
+      "rf_pred": 2497.79
+    },
+    {
+      "date": "2016-12-30",
+      "region": "Northeast",
+      "actual": 2618.63,
+      "gb_pred": 2632.37,
+      "rf_pred": 2629.89
+    },
+    {
+      "date": "2016-12-30",
+      "region": "Midwest",
+      "actual": 1944.69,
+      "gb_pred": 1937.97,
+      "rf_pred": 1940.55
+    },
+    {
+      "date": "2016-12-30",
+      "region": "Southeast",
+      "actual": 3145.65,
+      "gb_pred": 3110.08,
+      "rf_pred": 3150.01
+    },
+    {
+      "date": "2016-12-31",
+      "region": "Northeast",
+      "actual": 1671.21,
+      "gb_pred": 1640.35,
+      "rf_pred": 1660.7
+    },
+    {
+      "date": "2016-12-31",
+      "region": "Northeast",
+      "actual": 2755.31,
+      "gb_pred": 2735.8,
+      "rf_pred": 2755.77
+    },
+    {
+      "date": "2016-12-31",
+      "region": "Southeast",
+      "actual": 1787.39,
+      "gb_pred": 1776.04,
+      "rf_pred": 1784.5
+    },
+    {
+      "date": "2016-12-31",
+      "region": "Southeast",
+      "actual": 2572.36,
+      "gb_pred": 2576.25,
+      "rf_pred": 2575.99
+    },
+    {
+      "date": "2016-12-31",
+      "region": "Northeast",
+      "actual": 217.35,
+      "gb_pred": 235.54,
+      "rf_pred": 217.94
+    },
+    {
+      "date": "2016-12-31",
+      "region": "Midwest",
+      "actual": 7349.08,
+      "gb_pred": 7394.16,
+      "rf_pred": 7131.83
+    },
+    {
+      "date": "2016-12-31",
+      "region": "West",
+      "actual": 2288.75,
+      "gb_pred": 2299.84,
+      "rf_pred": 2273.15
+    },
+    {
+      "date": "2016-12-31",
+      "region": "West",
+      "actual": 2425.14,
+      "gb_pred": 2442.64,
+      "rf_pred": 2461.64
+    },
+    {
+      "date": "2016-12-31",
+      "region": "West",
+      "actual": 1975.21,
+      "gb_pred": 2002.91,
+      "rf_pred": 1977.01
+    },
+    {
+      "date": "2016-12-31",
+      "region": "Midwest",
+      "actual": 2395.2,
+      "gb_pred": 2400.48,
+      "rf_pred": 2411.86
+    },
+    {
+      "date": "2016-12-31",
+      "region": "Northeast",
+      "actual": 548.9,
+      "gb_pred": 562.63,
+      "rf_pred": 577.28
+    },
+    {
+      "date": "2016-12-31",
+      "region": "West",
+      "actual": 628.33,
+      "gb_pred": 660.3,
+      "rf_pred": 657.4
+    },
+    {
+      "date": "2016-12-31",
+      "region": "Northeast",
+      "actual": 1592.64,
+      "gb_pred": 1590.61,
+      "rf_pred": 1581.2
+    },
+    {
+      "date": "2016-12-31",
+      "region": "Southeast",
+      "actual": 2629.78,
+      "gb_pred": 2646.27,
+      "rf_pred": 2641.39
+    },
+    {
+      "date": "2016-12-31",
+      "region": "Northeast",
+      "actual": 586.46,
+      "gb_pred": 575.21,
+      "rf_pred": 565.59
+    },
+    {
+      "date": "2016-12-31",
+      "region": "Southeast",
+      "actual": 2607.36,
+      "gb_pred": 2606.18,
+      "rf_pred": 2603.1
+    },
+    {
+      "date": "2016-12-31",
+      "region": "Northeast",
+      "actual": 2023.58,
+      "gb_pred": 2004.78,
+      "rf_pred": 2018.79
+    },
+    {
+      "date": "2016-12-31",
+      "region": "West",
+      "actual": 835.85,
+      "gb_pred": 830.6,
+      "rf_pred": 853.7
+    },
+    {
+      "date": "2017-01-01",
+      "region": "Northeast",
+      "actual": 1853.62,
+      "gb_pred": 1835.46,
+      "rf_pred": 1840.28
+    },
+    {
+      "date": "2017-01-01",
+      "region": "Northeast",
+      "actual": 967.31,
+      "gb_pred": 951.39,
+      "rf_pred": 962.62
+    },
+    {
+      "date": "2017-01-01",
+      "region": "Southeast",
+      "actual": 1565.09,
+      "gb_pred": 1548.62,
+      "rf_pred": 1563.22
+    },
+    {
+      "date": "2017-01-01",
+      "region": "Southeast",
+      "actual": 849.36,
+      "gb_pred": 860.89,
+      "rf_pred": 847.2
+    },
+    {
+      "date": "2017-01-01",
+      "region": "Northeast",
+      "actual": 2677.89,
+      "gb_pred": 2675.75,
+      "rf_pred": 2683.53
+    },
+    {
+      "date": "2017-01-01",
+      "region": "West",
+      "actual": 1402.59,
+      "gb_pred": 1366.89,
+      "rf_pred": 1375.61
+    },
+    {
+      "date": "2017-01-01",
+      "region": "Southeast",
+      "actual": 2493.23,
+      "gb_pred": 2507.12,
+      "rf_pred": 2501.67
+    },
+    {
+      "date": "2017-01-01",
+      "region": "Southeast",
+      "actual": 1870.35,
+      "gb_pred": 1869.44,
+      "rf_pred": 1864.14
+    },
+    {
+      "date": "2017-01-01",
+      "region": "Northeast",
+      "actual": 1036.57,
+      "gb_pred": 1019.47,
+      "rf_pred": 1028.71
+    },
+    {
+      "date": "2017-01-01",
+      "region": "Northeast",
+      "actual": 1525.98,
+      "gb_pred": 1471.8,
+      "rf_pred": 1351.21
+    },
+    {
+      "date": "2017-01-01",
+      "region": "West",
+      "actual": 2582.4,
+      "gb_pred": 2588.06,
+      "rf_pred": 2593.56
+    },
+    {
+      "date": "2017-01-01",
+      "region": "West",
+      "actual": 2666.79,
+      "gb_pred": 2662.38,
+      "rf_pred": 2660.95
+    },
+    {
+      "date": "2017-01-01",
+      "region": "West",
+      "actual": 1932.85,
+      "gb_pred": 1940.35,
+      "rf_pred": 1926.08
+    }
+  ],
+  "monthly_forecasting": {
+    "features": [
+      "month_num",
+      "quarter",
+      "month_sin",
+      "month_cos",
+      "lag_1",
+      "lag_2",
+      "lag_3",
+      "roll_mean_3",
+      "roll_std_3"
+    ],
+    "complete_months": 37,
+    "date_range": {
+      "start": "2013-12-01",
+      "end": "2016-12-01"
+    },
+    "method": "Degree-2 log-trend (Ridge, tangent continuation) + GB & RF residual models",
+    "holdout_evaluation": {
+      "holdout_months": 6,
+      "gradient_boosting": {
+        "r2": -0.0188,
+        "rmse": 148221.17,
+        "mae": 106147.48
+      },
+      "random_forest": {
+        "r2": 0.0006,
+        "rmse": 146802.29,
+        "mae": 107831.44
+      },
+      "ensemble": {
+        "r2": -0.0083,
+        "rmse": 147451.49,
+        "mae": 106989.46
+      },
+      "records": [
+        {
+          "date": "2016-07-01",
+          "actual": 656067.11,
+          "gb_pred": 444960.44,
+          "rf_pred": 440986.0,
+          "ensemble_pred": 442973.22
+        },
+        {
+          "date": "2016-08-01",
+          "actual": 490104.36,
+          "gb_pred": 471614.01,
+          "rf_pred": 474260.34,
+          "ensemble_pred": 472937.18
+        },
+        {
+          "date": "2016-09-01",
+          "actual": 494251.64,
+          "gb_pred": 507951.17,
+          "rf_pred": 520419.58,
+          "ensemble_pred": 514185.37
+        },
+        {
+          "date": "2016-10-01",
+          "actual": 611389.86,
+          "gb_pred": 552309.62,
+          "rf_pred": 558264.47,
+          "ensemble_pred": 555287.04
+        },
+        {
+          "date": "2016-11-01",
+          "actual": 531740.29,
+          "gb_pred": 582197.11,
+          "rf_pred": 593869.96,
+          "ensemble_pred": 588033.53
+        },
+        {
+          "date": "2016-12-01",
+          "actual": 915979.13,
+          "gb_pred": 631927.84,
+          "rf_pred": 641338.63,
+          "ensemble_pred": 636633.24
+        }
+      ]
+    },
+    "feature_importance": {
+      "gradient_boosting": [
+        {
+          "feature": "lag_1",
+          "importance": 0.582796,
+          "percentage": 58.28
+        },
+        {
+          "feature": "roll_std_3",
+          "importance": 0.107005,
+          "percentage": 10.7
+        },
+        {
+          "feature": "lag_2",
+          "importance": 0.074349,
+          "percentage": 7.43
+        },
+        {
+          "feature": "roll_mean_3",
+          "importance": 0.073721,
+          "percentage": 7.37
+        },
+        {
+          "feature": "lag_3",
+          "importance": 0.072397,
+          "percentage": 7.24
+        },
+        {
+          "feature": "month_cos",
+          "importance": 0.032696,
+          "percentage": 3.27
+        },
+        {
+          "feature": "month_num",
+          "importance": 0.024767,
+          "percentage": 2.48
+        },
+        {
+          "feature": "month_sin",
+          "importance": 0.019646,
+          "percentage": 1.96
+        },
+        {
+          "feature": "quarter",
+          "importance": 0.012624,
+          "percentage": 1.26
+        }
+      ],
+      "random_forest": [
+        {
+          "feature": "lag_1",
+          "importance": 0.619936,
+          "percentage": 61.99
+        },
+        {
+          "feature": "roll_std_3",
+          "importance": 0.091467,
+          "percentage": 9.15
+        },
+        {
+          "feature": "lag_2",
+          "importance": 0.083042,
+          "percentage": 8.3
+        },
+        {
+          "feature": "roll_mean_3",
+          "importance": 0.057196,
+          "percentage": 5.72
+        },
+        {
+          "feature": "lag_3",
+          "importance": 0.046331,
+          "percentage": 4.63
+        },
+        {
+          "feature": "month_sin",
+          "importance": 0.041956,
+          "percentage": 4.2
+        },
+        {
+          "feature": "month_cos",
+          "importance": 0.041634,
+          "percentage": 4.16
+        },
+        {
+          "feature": "month_num",
+          "importance": 0.013461,
+          "percentage": 1.35
+        },
+        {
+          "feature": "quarter",
+          "importance": 0.004977,
+          "percentage": 0.5
+        }
+      ]
+    },
+    "files": {
+      "gradient_boosting": "models/other_models/monthly_gradient_boosting.pkl",
+      "random_forest": "models/other_models/monthly_random_forest.pkl",
+      "trend_model": "models/other_models/monthly_trend_ridge.pkl"
+    },
+    "last_date": "2016-12-01",
+    "last_t": 36,
+    "last_residuals": [
+      -0.0073298650528492715,
+      -0.23992651939645704,
+      0.20809915429230408
+    ]
+  }
+}
