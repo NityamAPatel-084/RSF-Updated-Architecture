@@ -459,28 +459,55 @@ def train_and_save_all(
     return metadata
 
 
-def load_trained_artifacts(models_dir: Path = MODELS_DIR) -> Dict[str, Any]:
-    """Load saved order-level models, monthly forecasting models, and metadata."""
+def load_trained_artifacts(
+    models_dir: Path = MODELS_DIR,
+    data_dir: Path = DATA_DIR,
+    auto_retrain: bool = True,
+) -> Dict[str, Any]:
+    """Load saved models and metadata, auto-retraining on runtime version mismatch.
+
+    Pickled scikit-learn/NumPy models can raise ModuleNotFoundError (e.g. NumPy 2.x
+    `_core` loaded on NumPy 1.x) or version errors across environments. When
+    `auto_retrain=True`, incompatible or missing artifacts are transparently rebuilt.
+    """
     models_dir = Path(models_dir)
     other_dir = models_dir / "other_models"
     metadata_path = models_dir / "model_metadata.json"
 
-    if not metadata_path.exists():
-        raise FileNotFoundError(
-            f"Model metadata not found at {metadata_path}. Run `python train_models.py` first."
-        )
+    def _try_load() -> Dict[str, Any]:
+        with open(metadata_path, "r", encoding="utf-8") as f:
+            metadata = json.load(f)
 
-    with open(metadata_path, "r", encoding="utf-8") as f:
-        metadata = json.load(f)
+        if metadata.get("sklearn_version") != sklearn.__version__:
+            raise ValueError(
+                f"scikit-learn mismatch: saved={metadata.get('sklearn_version')}, "
+                f"runtime={sklearn.__version__}"
+            )
 
-    return {
-        "metadata": metadata,
-        "gradient_boosting": _load_pickle(models_dir / "gradient_boosting.pkl"),
-        "random_forest": _load_pickle(models_dir / "random_forest.pkl"),
-        "monthly_gradient_boosting": _load_pickle(other_dir / "monthly_gradient_boosting.pkl"),
-        "monthly_random_forest": _load_pickle(other_dir / "monthly_random_forest.pkl"),
-        "monthly_trend_ridge": _load_pickle(other_dir / "monthly_trend_ridge.pkl"),
-    }
+        return {
+            "metadata": metadata,
+            "gradient_boosting": _load_pickle(models_dir / "gradient_boosting.pkl"),
+            "random_forest": _load_pickle(models_dir / "random_forest.pkl"),
+            "monthly_gradient_boosting": _load_pickle(other_dir / "monthly_gradient_boosting.pkl"),
+            "monthly_random_forest": _load_pickle(other_dir / "monthly_random_forest.pkl"),
+            "monthly_trend_ridge": _load_pickle(other_dir / "monthly_trend_ridge.pkl"),
+        }
+
+    try:
+        return _try_load()
+    except (
+        FileNotFoundError,
+        ModuleNotFoundError,
+        ImportError,
+        AttributeError,
+        ValueError,
+        pickle.UnpicklingError,
+        EOFError,
+    ) as exc:
+        if not auto_retrain:
+            raise exc
+        train_and_save_all(data_dir=data_dir, models_dir=models_dir)
+        return _try_load()
 
 
 def predict_single_order(

@@ -55,9 +55,9 @@ st.markdown(
 )
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Loading forecasting models...")
 def get_artifacts():
-    return load_trained_artifacts(MODELS_DIR)
+    return load_trained_artifacts(MODELS_DIR, DATA_DIR, auto_retrain=True)
 
 
 @st.cache_data
